@@ -1,21 +1,33 @@
-"""Bundle a completed two-phase run with the source and Colab notebook."""
+"""Bundle the Phase 1 experiment, source and Colab notebook."""
 
 import json
 from pathlib import Path
 import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
+RESULTS = (
+    "environment.json",
+    "correctness.csv",
+    "timings.csv",
+    "quality.csv",
+    "profile.csv",
+    "baselines.csv",
+)
+FIGURES = ("01-checks.png", "02-quality.png", "03-costs.png", "04-scaling.png")
+
 
 def bundle(root):
-    data = root / "Results"
-    env = json.loads((data / "environment.json").read_text())
-    if not (data / "strategies.csv").is_file():
-        raise SystemExit("Complete Phase 2 before packaging.")
+    artifacts = [root / "Report.pdf"]
+    artifacts.extend(root / "Results" / name for name in RESULTS)
+    artifacts.extend(root / "Figures" / name for name in FIGURES)
+    missing = [path.name for path in artifacts if not path.is_file()]
+    if missing:
+        raise SystemExit("Missing Phase 1 files: " + ", ".join(missing))
+    env = json.loads((root / "Results/environment.json").read_text())
     code = Path(__file__).resolve().parents[1]
-    archive = root / f"Project5-{env['mode']}.zip"
+    archive = root / f"Project5-Phase1-{env['mode']}.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as out:
-        out.write(root / "Report.pdf", "Report.pdf")
-        for path in [*data.glob("*.csv"), *data.glob("*.json"), *(root / "Figures").glob("*.png")]:
+        for path in artifacts:
             out.write(path, path.relative_to(root))
         out.write(code / "README.md", "README.md")
         for pattern in (

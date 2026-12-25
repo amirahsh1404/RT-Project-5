@@ -6,4 +6,5 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY rt_attention rt_attention
 COPY tests tests
+COPY README.md Project5.ipynb Dockerfile .dockerignore ./
 CMD ["python", "-m", "unittest", "discover", "-v"]

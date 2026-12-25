@@ -3,3 +3,7 @@
 !rt_attention/
 !tests/
 **/__pycache__
+!README.md
+!Project5.ipynb
+!Dockerfile
+!.dockerignore
