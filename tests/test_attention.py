@@ -30,8 +30,8 @@ class AttentionTests(unittest.TestCase):
 
     def test_exact_window_edges(self):
         x = np.arange(132, dtype=float).reshape(1, 1, -1, 1)
-        got = attention(0*x, 0*x, x, 3).ravel()
-        np.testing.assert_allclose(got, [0, .5, *range(1, 131)])
+        got = attention(0 * x, 0 * x, x, 3).ravel()
+        np.testing.assert_allclose(got, [0, 0.5, *range(1, 131)])
 
     def test_correctness_and_causality(self):
         ids = self.rng.integers(Demo.vocab, size=513)
@@ -58,16 +58,24 @@ class AttentionTests(unittest.TestCase):
         self.assertFalse(rows[2]["eligible"])
 
 
-@unittest.skipUnless(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"),
-                     "requires PyTorch and Transformers")
+@unittest.skipUnless(
+    importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"),
+    "requires PyTorch and Transformers",
+)
 class GPTNeoXTests(unittest.TestCase):
     def test_actual_transformer_no_download(self):
         import torch
         from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
+
         torch.manual_seed(5)
-        config = GPTNeoXConfig(vocab_size=51, hidden_size=32, num_hidden_layers=2,
-                              num_attention_heads=4, intermediate_size=64,
-                              attn_implementation="eager")
+        config = GPTNeoXConfig(
+            vocab_size=51,
+            hidden_size=32,
+            num_hidden_layers=2,
+            num_attention_heads=4,
+            intermediate_size=64,
+            attn_implementation="eager",
+        )
         model = Pythia(1, GPTNeoXForCausalLM(config))
         ids = np.random.default_rng(5).integers(51, size=137)
         for row in check(model, ids):

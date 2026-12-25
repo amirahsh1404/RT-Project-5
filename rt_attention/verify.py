@@ -1,4 +1,5 @@
 """Run numerical comparisons before collecting any benchmark data."""
+
 import sys
 import numpy as np
 from .attention import LENGTHS

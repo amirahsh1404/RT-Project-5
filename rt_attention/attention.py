@@ -1,4 +1,5 @@
 """Causal self-attention on unpadded [batch, heads, length, width] inputs."""
+
 import numpy as np
 
 BLOCK = 64
@@ -24,11 +25,12 @@ def attention(q, k, v, window=0, *, reference=False, scale=None):
     if q.shape != k.shape or q.shape != v.shape or q.ndim != 4 or window < 0:
         raise ValueError("Expected matching unpadded Q/K/V and nonnegative window")
     n, d = q.shape[-2:]
-    scale = d ** -0.5 if scale is None else scale
+    scale = d**-0.5 if scale is None else scale
     if isinstance(q, np.ndarray):
         positions = np.arange(n)
     else:
         import torch
+
         positions = torch.arange(n, device=q.device)
     if not window or reference:
         distance = positions[:, None] - positions

@@ -1,9 +1,11 @@
 """One set of GPT-NeoX weights. Switch only the post-rotary attention operation."""
+
 import numpy as np
 
 from .attention import attention
 
 MODEL = "EleutherAI/pythia-70m"
+REVISION = "a39f36b100fe8a5377810d56c3f4789b9c53ac42"
 DATASET = "Salesforce/wikitext"
 SPLIT = "wikitext-2-raw-v1/validation-00000-of-00001.parquet"
 
@@ -15,7 +17,7 @@ def validation_tokens():
 
     path = hf_hub_download(DATASET, SPLIT, repo_type="dataset")
     rows = pq.read_table(path, columns=["text"])["text"].to_pylist()
-    tokenizer = AutoTokenizer.from_pretrained(MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     ids = tokenizer.encode("\n\n".join(rows), add_special_tokens=False, verbose=False)
     return np.asarray(ids, dtype=np.int64)
 
@@ -40,7 +42,10 @@ class Pythia:
         ALL_ATTENTION_FUNCTIONS.register("rt_cpu", _backend)
         if model is None:
             model = GPTNeoXForCausalLM.from_pretrained(
-                MODEL, attn_implementation="eager", torch_dtype=torch.float32,
+                MODEL,
+                revision=REVISION,
+                attn_implementation="eager",
+                torch_dtype=torch.float32,
                 use_safetensors=True,
             )
         self.model = model.cpu().eval()
@@ -54,10 +59,12 @@ class Pythia:
 
     def prepare(self, ids):
         import torch
+
         return torch.as_tensor(ids, dtype=torch.long).unsqueeze(0)
 
     def logits(self, inputs):
         import torch
+
         with torch.inference_mode():
             return self.model(inputs, use_cache=False).logits[0]
 
@@ -65,6 +72,7 @@ class Pythia:
         """Chunk the vocabulary projection to limit memory during validation."""
         import torch
         from torch.nn.functional import cross_entropy
+
         inputs = self.prepare(ids)
         with torch.inference_mode():
             hidden = self.model.gpt_neox(inputs, use_cache=False).last_hidden_state[0, :-1]
@@ -73,12 +81,15 @@ class Pythia:
             for start in range(0, len(hidden), 128):
                 part = slice(start, start + 128)
                 logits = self.model.embed_out(hidden[part])
-                total += cross_entropy(logits, targets[part], reduction="none").double().sum().item()
+                total += (
+                    cross_entropy(logits, targets[part], reduction="none").double().sum().item()
+                )
             return total
 
 
 class Demo:
     """Small deterministic NumPy attention model for disconnected pipeline tests."""
+
     vocab = 37
 
     def __init__(self):
@@ -100,13 +111,15 @@ class Demo:
             # Independent per-position oracle without a mask.
             out = []
             for i, row in enumerate(q):
-                s = k[:i+1] @ row / np.sqrt(8)
+                s = k[: i + 1] @ row / np.sqrt(8)
                 p = np.exp(s - s.max())
-                out.append((p / p.sum()) @ v[:i+1])
+                out.append((p / p.sum()) @ v[: i + 1])
             return np.stack(out) @ self.head
         tensors = [x[None, None] for x in (q, k, v)]
         return attention(*tensors, window, reference=reference)[0, 0] @ self.head
 
     def nll(self, ids):
         logits = self.logits(ids)[:-1].astype(float)
-        return (np.logaddexp.reduce(logits, axis=1) - logits[np.arange(len(ids)-1), ids[1:]]).sum()
+        return (
+            np.logaddexp.reduce(logits, axis=1) - logits[np.arange(len(ids) - 1), ids[1:]]
+        ).sum()
