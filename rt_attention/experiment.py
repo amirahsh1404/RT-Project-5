@@ -2,7 +2,6 @@
 
 import csv
 from dataclasses import dataclass, asdict
-import resource
 import sys
 from pathlib import Path
 from time import perf_counter_ns
@@ -42,6 +41,15 @@ def elapsed(start):
     return (perf_counter_ns() - start) / 1e6
 
 
+def peak_rss_mib():
+    # VmHWM belongs to this process image, excluding the pre-exec parent peak.
+    with open("/proc/self/status", encoding="ascii") as status:
+        for line in status:
+            if line.startswith("VmHWM:"):
+                return int(line.split()[1]) / 1024
+    raise RuntimeError("Linux did not provide a process peak RSS")
+
+
 def benchmark(model, tokens, length, window, repeats, warmup):
     """Run in a fresh Linux process for each configuration, with batch size one."""
     model.switch(window)
@@ -62,7 +70,7 @@ def benchmark(model, tokens, length, window, repeats, warmup):
                 repeat=i,
                 prep_ms=prep_ms,
                 inference_ms=latency,
-                peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+                peak_mib=peak_rss_mib(),
             )
 
 

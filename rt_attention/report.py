@@ -119,7 +119,8 @@ def render(root):
             ["Runtime", f"Linux / Python {env['python']} / {env['ram_gib']} GiB RAM"],
             [
                 "Configuration",
-                f"CPU / FP32 / batch 1 / {env['threads']} thread setting / no KV cache",
+                "NumPy / CPU / FP32 / batch 1" if env["mode"] == "demo" else
+                f"CPU / FP32 / batch 1 / {env['threads']} threads / no KV cache",
             ],
             ["Input lengths", ",  ".join(map(str, LENGTHS)) + " tokens"],
             ["Full attention", "Implemented and tested / causal"],
@@ -231,7 +232,7 @@ def render(root):
             0.195,
             "The lowest eligible P95 at each length was "
             + ", ".join(f"{mode(c.window)} at {c.length}" for c in fastest)
-            + ". P95 is an empirical estimate and cannot guarantee a hard deadline.",
+            + ". P95 describes the slower end of the measured latency distribution.",
         )
         save(fig, "03-costs")
 
