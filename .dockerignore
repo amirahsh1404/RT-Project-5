@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!rt_attention/
+!tests/
+**/__pycache__
