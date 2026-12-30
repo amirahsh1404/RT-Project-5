@@ -1,0 +1,39 @@
+{
+  "mode": "full",
+  "model": "EleutherAI/pythia-70m",
+  "dataset": "Salesforce/wikitext/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+  "model_revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+  "tokens": 252481,
+  "token_sha256": "13c2a86d91a75c404807602f5b1d7354f585733c85d00f9b2412686433e46bcc",
+  "python": "3.12.3",
+  "system": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "logical_cpus": 20,
+  "ram_gib": 15.28,
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "4.55.4",
+    "huggingface-hub": "0.34.4",
+    "pyarrow": "22.0.0",
+    "numpy": "2.5.5",
+    "psutil": "7.2.2",
+    "matplotlib": "3.11.2"
+  },
+  "threads": 2,
+  "seed": 5,
+  "windows": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "lengths": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "block": 64,
+  "repeats": 30,
+  "warmup": 3
+}

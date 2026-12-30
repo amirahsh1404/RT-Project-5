@@ -1,0 +1,48 @@
+test,length,window,max_error,mean_error,passed
+Full vs original,128,0,0.0,0.0,True
+Causality,128,0,0.0,0.0,True
+Blocked vs dense,128,64,0.012939453125,5.7108121836790815e-05,True
+Causality,128,64,0.0,0.0,True
+Blocked vs dense,128,128,0.0,0.0,True
+Large vs Full,128,128,0.0,0.0,True
+Causality,128,128,0.0,0.0,True
+Blocked vs dense,128,256,0.0,0.0,True
+Large vs Full,128,256,0.0,0.0,True
+Causality,128,256,0.0,0.0,True
+Blocked vs dense,128,512,0.0,0.0,True
+Large vs Full,128,512,0.0,0.0,True
+Causality,128,512,0.0,0.0,True
+Full vs original,256,0,0.0,0.0,True
+Causality,256,0,0.0,0.0,True
+Blocked vs dense,256,64,0.0225830078125,0.000922452483791858,True
+Causality,256,64,0.0,0.0,True
+Blocked vs dense,256,128,0.0303955078125,0.001037027221173048,True
+Causality,256,128,0.0,0.0,True
+Blocked vs dense,256,256,0.0189208984375,0.0006903524626977742,True
+Large vs Full,256,256,0.0189208984375,0.0006903524626977742,True
+Causality,256,256,0.0,0.0,True
+Blocked vs dense,256,512,0.0189208984375,0.0006903524626977742,True
+Large vs Full,256,512,0.0189208984375,0.0006903524626977742,True
+Causality,256,512,0.0,0.0,True
+Full vs original,512,0,0.0,0.0,True
+Causality,512,0,0.0,0.0,True
+Blocked vs dense,512,64,0.02294921875,0.0009972676634788513,True
+Causality,512,64,0.0,0.0,True
+Blocked vs dense,512,128,0.0216064453125,0.0010216730879619718,True
+Causality,512,128,0.0,0.0,True
+Blocked vs dense,512,256,0.031982421875,0.0010582598624750972,True
+Causality,512,256,0.0,0.0,True
+Blocked vs dense,512,512,0.0260009765625,0.0009079203009605408,True
+Large vs Full,512,512,0.0260009765625,0.0009079203009605408,True
+Causality,512,512,0.0,0.0,True
+Full vs original,1024,0,0.0,0.0,True
+Causality,1024,0,0.0,0.0,True
+Blocked vs dense,1024,64,0.0216064453125,0.0011685973731800914,True
+Causality,1024,64,0.0,0.0,True
+Blocked vs dense,1024,128,0.0338134765625,0.0012467800406739116,True
+Causality,1024,128,0.0,0.0,True
+Blocked vs dense,1024,256,0.031982421875,0.0013064391678199172,True
+Causality,1024,256,0.0,0.0,True
+Blocked vs dense,1024,512,0.0260009765625,0.0012226504040881991,True
+Causality,1024,512,0.0,0.0,True
+Large vs Full,1024,1024,0.0367431640625,0.0011484187562018633,True
